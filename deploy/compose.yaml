@@ -1,0 +1,24 @@
+services:
+  tripguard:
+    image: node:24-bookworm-slim
+    working_dir: /app
+    command: ["node", "scripts/serve.mjs"]
+    env_file: tripguard.env
+    environment:
+      TRIPGUARD_PORT: "8787"
+    volumes:
+      - ../scripts:/app/scripts:ro
+      - ../dist:/app/dist:ro
+    network_mode: host
+    restart: unless-stopped
+  caddy:
+    image: caddy:2-alpine
+    network_mode: host
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    restart: unless-stopped
+volumes:
+  caddy_data:
+  caddy_config:

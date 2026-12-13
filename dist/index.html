@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102133">
+  <meta name="description" content="TripGuard 智能旅行工作台。规划行程、应对突发情况、记录旅途。">
+  <title>TripGuard · 让每段旅程都有余地</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/features.css">
+  <link rel="stylesheet" href="/glass.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="workspaceSidebar">
+      <button id="sidebarToggle" type="button" aria-controls="workspaceNav" aria-expanded="true" aria-label="收起侧边栏" title="收起侧边栏"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+      <a class="brand" href="#overview" aria-label="TripGuard 首页"><span class="brand-icon">✦</span><span>TripGuard<small>TRAVEL, WITH CONFIDENCE</small></span></a>
+      <div class="nav-caption">WORKSPACE</div>
+      <nav id="workspaceNav" class="main-nav" aria-label="主导航">
+        <a href="#overview" class="nav-item active" data-nav="overview" aria-label="总览" title="总览"><span class="nav-symbol" aria-hidden="true">⌂</span><span class="nav-name">总览</span></a>
+        <a href="#planner" class="nav-item" data-nav="planner" aria-label="智能应变" title="智能应变"><span class="nav-symbol" aria-hidden="true">✧</span><span class="nav-name">智能应变</span></a>
+        <a href="#itinerary" class="nav-item" data-nav="itinerary" aria-label="我的行程" title="我的行程"><span class="nav-symbol" aria-hidden="true">☷</span><span class="nav-name">我的行程</span></a>
+        <a href="#checklist" class="nav-item" data-nav="checklist" aria-label="出行清单" title="出行清单"><span class="nav-symbol" aria-hidden="true">☑</span><span class="nav-name">出行清单</span></a>
+        <a href="#profile" class="nav-item" data-nav="profile" aria-label="个人主页" title="个人主页"><span class="nav-symbol" aria-hidden="true">◉</span><span class="nav-name">个人主页</span></a>
+      </nav>
+      <div class="sidebar-bottom"><span class="side-orbit">✳</span><div><strong>旅途会变，方向不变。</strong><small>把更多可能留给路上。</small></div></div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-icon">✦</span><strong>TripGuard</strong></div>
+        <div class="crumb">工作空间 <span>/</span> <strong id="crumbTitle">总览</strong></div>
+        <div class="top-actions"><button id="commandTrigger" class="command-trigger" type="button" aria-label="打开快速跳转" aria-keyshortcuts="Control+K Meta+K">⌕ <span>快速跳转</span><kbd>Ctrl K</kbd></button><span class="connection-pill"><i></i> AgentArts 已接入</span><button id="quickNewTrip" class="top-new" type="button">＋ 新建行程</button><a class="user-avatar" href="#profile" aria-label="进入个人主页" title="个人主页">旅</a></div>
+      </header>
+      <main class="main">
+        <section id="overview" class="overview-section" aria-labelledby="overviewTitle">
+          <h1 id="overviewTitle" class="sr-only">总览</h1>
+          <div class="overview-lead">
+            <div class="hero" id="homeHero" aria-label="精选目的地轮播">
+              <div class="hero-photo destination-image-westlake is-active" data-hero-photo="westlake" aria-hidden="true"></div>
+              <div class="hero-photo destination-image-guilin" data-hero-photo="guilin" aria-hidden="true"></div>
+              <div class="hero-photo destination-image-dali" data-hero-photo="dali" aria-hidden="true"></div>
+              <div class="hero-photo destination-image-shanghai" data-hero-photo="shanghai" aria-hidden="true"></div>
+              <div class="hero-shade"></div>
+              <a class="hero-destination-link" href="#destination" data-destination="westlake" aria-label="探索杭州西湖">
+                <span id="heroRegion" class="overview-hero-region">杭州 · 浙江</span>
+                <span id="heroLocationName" class="overview-hero-title">杭州西湖</span>
+                <span class="overview-hero-action">探索目的地</span>
+              </a>
+              <div class="hero-pagination" role="group" aria-label="切换精选目的地">
+                <button class="is-active" type="button" data-hero-slide="0" aria-label="查看杭州西湖图片" aria-pressed="true"></button>
+                <button type="button" data-hero-slide="1" aria-label="查看桂林山水图片" aria-pressed="false"></button>
+                <button type="button" data-hero-slide="2" aria-label="查看大理洱海图片" aria-pressed="false"></button>
+                <button type="button" data-hero-slide="3" aria-label="查看上海外滩图片" aria-pressed="false"></button>
+              </div>
+            </div>
+            <article class="overview-trip panel" aria-labelledby="overviewTripHeading">
+              <div class="overview-trip-head"><h2 id="overviewTripHeading">当前行程</h2><small id="overviewTripStatus" hidden></small></div>
+              <h3 id="overviewTripTitle"></h3>
+              <p id="overviewTripMeta"></p>
+              <div class="overview-next"><span id="overviewNextLabel"></span><strong id="overviewNextPlace"></strong><span id="overviewNextTime"></span></div>
+              <a id="overviewOpenTrip" class="button button-primary" href="#itinerary">查看行程</a>
+              <a class="overview-pack" href="#checklist">
+                <span>出行清单</span><strong id="overviewChecks"></strong>
+                <progress id="overviewPackMeter" aria-label="出行准备完成进度" max="1" value="0"></progress>
+              </a>
+            </article>
+          </div>
+          <section class="overview-discover" aria-labelledby="overviewDiscoverTitle">
+            <div class="overview-discover-head">
+              <h2 id="overviewDiscoverTitle">探索目的地</h2>
+              <div id="destinationFilters" class="destination-filters" role="group" aria-label="筛选目的地">
+                <button type="button" data-destination-filter="featured" class="active" aria-pressed="true">精选</button>
+                <button type="button" data-destination-filter="landscape" aria-pressed="false">山水</button>
+                <button type="button" data-destination-filter="culture" aria-pressed="false">人文</button>
+                <button type="button" data-destination-filter="city" aria-pressed="false">城市</button>
+                <button type="button" data-destination-filter="snow" aria-pressed="false">雪景</button>
+                <button type="button" data-destination-filter="all" aria-pressed="false">全部</button>
+              </div>
+            </div>
+            <div id="destinationGrid" class="destination-grid"></div>
+          </section>
+        </section>
+
+        <section id="destination" class="page-section destination-section" aria-labelledby="destinationTitle" hidden>
+          <a class="back-link" href="#overview">返回目的地精选</a>
+          <div id="destinationHero" class="destination-hero"><div id="comparePhoto" hidden></div><div id="compareLine" hidden aria-hidden="true"><b>‹ ›</b></div><input id="compareRange" type="range" min="0" max="100" value="50" aria-label="调整两张风景照片的分界" hidden><div class="compare-tools"><select id="comparePlace" aria-label="选择对比目的地" hidden></select><button type="button" id="compareToggle" aria-expanded="false" aria-controls="compareRange comparePlace">对比风景</button></div><div class="compare-captions" hidden><span id="compareLeft"></span><span id="compareRight"></span></div><div class="destination-hero-content"><span class="destination-overline" id="destinationRegion"></span><h2 id="destinationTitle"></h2><p id="destinationLead"></p></div></div>
+          <div class="destination-detail-grid">
+            <div class="destination-detail-main panel">
+              <h3>游览看点</h3>
+              <p id="destinationDescription"></p>
+              <div id="destinationHighlights" class="destination-highlights"></div>
+            </div>
+            <aside class="destination-detail-aside panel">
+              <h3>规划行程</h3>
+              <p id="destinationPlanHint"></p>
+              <button id="destinationNewTrip" class="button button-primary" type="button">以此为灵感新建行程</button>
+            </aside>
+          </div>
+        </section>
+
+        <section id="profile" class="page-section profile-section" aria-labelledby="profileTitle" hidden>
+          <div class="profile-cover"><div class="profile-cover-copy"><span class="eyebrow">MY TRAVEL SPACE</span><h2 id="profileTitle">我的旅行主页</h2><p>计划中的旅程、走过的城市和留下的故事，都在这里。</p></div><div class="profile-cover-avatar">旅</div></div>
+          <nav class="profile-tabs" aria-label="个人主页导航"><a href="#profile" data-profile-tab="profile">主页概览</a><a href="#journal" data-profile-tab="journal">旅行记录</a><a href="#preferences" data-profile-tab="preferences">旅行偏好</a></nav>
+          <div class="profile-actions"><button id="profileNewTrip" class="button button-primary" type="button">＋ 新建行程</button><a class="button button-outline" href="#preferences">编辑旅行偏好</a></div>
+          <div id="profileStats" class="profile-stats"></div>
+          <div class="section-heading"><div><span class="eyebrow">MY JOURNEYS</span><h2>我的行程</h2><p>点击行程即可继续查看和编辑。</p></div></div><div id="profileTrips" class="profile-trips"></div>
+        </section>
+
+        <section id="planner" class="page-section" data-pane="edit" hidden>
+          <div class="fixed-heading"><h2>智能应变</h2><div id="plannerPanes" class="workspace-switch" role="group" aria-label="智能应变视图"><button type="button" data-pane="edit" aria-pressed="true">描述情况</button><button id="plannerContextTab" type="button" data-pane="context" aria-pressed="false">填写提示</button><button id="showAdvice" type="button" data-pane="output" aria-pressed="false" disabled>调整建议</button></div></div>
+          <div class="planner-grid">
+            <div class="planner-main">
+              <div class="composer panel">
+                <div class="planner-intake">
+                  <label for="situationInput">当天行程与变化</label>
+                  <button id="plannerExample" class="planner-text-action" type="button">试填示例</button>
+                </div>
+                <textarea id="situationInput" rows="5" maxlength="3750" aria-describedby="plannerInputHint" placeholder="写明城市、日期、同行人数、原定到达和活动时间，再描述晚点、降雨或关闭。已订车票、预约和最迟到达时间也请写清楚。"></textarea>
+                <p id="plannerInputHint" class="planner-input-hint">希望换景点时，请写明想替换哪一站以及偏好的地点类型。</p>
+                <div class="field-caption">选择遇到的情况 <small>可多选</small></div>
+                <div class="chip-row" id="scenarioChips" role="group" aria-label="选择遇到的情况，可多选"><button type="button" class="scenario-chip" data-scenario="delay" aria-pressed="false">◷ 交通延误</button><button type="button" class="scenario-chip" data-scenario="rain" aria-pressed="false">☂ 天气变化</button><button type="button" class="scenario-chip" data-scenario="closure" aria-pressed="false">◇ 景点关闭</button><button type="button" class="scenario-chip" data-scenario="custom" aria-pressed="false">＋ 其他情况</button></div>
+                <div class="field-caption">这次怎么调整</div>
+                <div class="segmented" id="paceGroup" role="group" aria-label="调整偏好"><button type="button" class="active" data-pace="balanced" aria-pressed="true">尽量保留体验</button><button type="button" data-pace="relaxed" aria-pressed="false">更轻松一些</button></div>
+                <div class="planner-constraint-bar"><button id="plannerAddDeadline" class="planner-text-action" type="button" aria-haspopup="dialog">＋ 添加最迟到达</button><span id="plannerDeadlineSummary" hidden></span></div>
+                <div class="planner-use-trip">
+                  <label class="planner-context-option"><input id="plannerIncludeContext" type="checkbox">使用已保存的行程和偏好</label>
+                  <label id="plannerDayField" class="planner-day-label" for="plannerDay" hidden>调整日期<select id="plannerDay" disabled></select></label>
+                </div>
+                <div class="composer-bottom"><button id="generateBtn" class="button button-primary" type="button">生成并校验方案</button></div>
+              </div>
+              <div id="progressCard" class="progress-card panel hidden">
+                <span class="loading-orbit" aria-hidden="true"></span>
+                <div role="status"><strong>正在等待 AgentArts 回复</strong><p id="progressDetail"></p></div>
+                <button id="cancelAdvice" class="button button-outline" type="button">停止等待</button>
+              </div>
+              <div id="plannerFailure" class="panel hidden">
+                <div role="alert"><h3 id="plannerFailureTitle"></h3><p id="plannerFailureDetail"></p><p id="plannerExecution" hidden></p></div>
+                <div class="result-actions"><button id="backToSituation" class="button button-outline" type="button">返回修改</button><button id="retryAdvice" class="button button-primary" type="button">重新生成</button></div>
+              </div>
+              <div id="results" class="results hidden" tabindex="0" role="region" aria-label="调整建议">
+                <div class="section-heading result-heading"><div><h2>调整建议</h2><p id="resultSummary"></p></div><span class="result-source">AgentArts 回复</span></div>
+                <div id="impactTags" class="impact-tags"></div><div id="planTabs" class="plan-tabs" role="tablist" aria-label="调整方案"></div>
+                <article id="planDetail" class="plan-detail panel"></article><div id="planMap" class="journey-map plan-map panel" aria-live="polite"></div>
+                <aside id="plannerReportNotes" class="panel hidden" aria-label="待核验与补充信息"></aside>
+                <div class="result-actions"><button id="copyBtn" class="button button-outline" type="button">复制完整报告</button><button id="saveResultBtn" class="button button-outline" type="button">保存到旅行记录</button><button id="chooseBtn" class="button button-outline" type="button">替换当天安排</button></div>
+                <p class="result-caveat">出发前请核对官方交通、天气和景点开放信息。</p>
+              </div>
+            </div>
+            <aside class="planner-side">
+              <div class="planner-guide panel">
+                <h3>填写提示</h3>
+                <dl>
+                  <div><dt>原定安排</dt><dd>写明当天的城市、日期、到达地点和活动起止时间。</dd></div>
+                  <div><dt>临时变化</dt><dd>写清晚点多久、哪段时间受天气影响，或哪个景点关闭。</dd></div>
+                  <div><dt>不可变动</dt><dd>写上已订的车票或预约，以及必须在几点前到哪里。</dd></div>
+                </dl>
+              </div>
+              <div class="side-panel panel planner-saved"><h3 id="sideTripTitle"></h3><p id="sideTripMeta"></p><div id="sideTimeline" class="side-timeline"></div><a href="#itinerary" class="side-panel-link">查看并编辑完整行程</a></div>
+              <div class="context-panel planner-saved"><span>旅行偏好</span><p id="sidePrefs"></p><a href="#preferences">管理偏好</a></div>
+            </aside>
+          </div>
+          <dialog id="plannerDeadlineDialog" class="dialog" aria-labelledby="plannerDeadlineTitle">
+            <form id="plannerDeadlineForm">
+              <div class="dialog-head"><h2 id="plannerDeadlineTitle">最迟到达</h2><button class="close-button" data-close="plannerDeadlineDialog" type="button" aria-label="关闭">×</button></div>
+              <div class="form-grid">
+                <label>必须到达的地点<input name="place" required maxlength="80" placeholder="例如 上海虹桥站"></label>
+                <label>最迟到达时间<input name="time" type="time" required></label>
+              </div>
+              <div class="dialog-actions"><button id="plannerRemoveDeadline" type="button" class="button button-outline">移除</button><button type="submit" class="button button-primary">保存约束</button></div>
+            </form>
+          </dialog>
+        </section>
+
+        <section id="itinerary" class="page-section" aria-label="我的行程" data-pane="schedule" hidden>
+          <div class="itinerary-commandbar">
+            <label class="sr-only" for="tripLibrary">切换行程</label>
+            <select id="tripLibrary" class="itinerary-trip-picker"></select>
+            <div class="itinerary-toolbar">
+              <button id="manageTripBtn" class="button button-outline" type="button" aria-haspopup="dialog" aria-controls="manageTripDialog">管理</button>
+              <button id="importBtn" class="button button-outline" type="button">导入</button>
+              <button id="shareBtn" class="button button-outline" type="button" aria-haspopup="dialog" aria-controls="shareDialog">分享</button>
+              <button id="newTripBtn" class="button button-primary" type="button">＋ 新建行程</button>
+            </div>
+          </div>
+          <div class="itinerary-main panel">
+            <div class="itinerary-daybar">
+              <nav class="itinerary-days" aria-label="行程日期"><div id="dayTabs" class="day-tabs" role="tablist" aria-label="行程日期"></div></nav>
+              <div id="itineraryPanes" class="workspace-switch" role="group" aria-label="行程视图">
+                <button type="button" data-pane="schedule" aria-controls="itinerarySchedule" aria-pressed="true">行程安排</button>
+                <button type="button" data-pane="map" aria-controls="itineraryMapColumn" aria-pressed="false">地图与路线</button>
+              </div>
+            </div>
+            <div class="itinerary-workspace">
+              <div id="itinerarySchedule" class="itinerary-schedule">
+                <div class="day-head"><div><h4 id="dayTitle"></h4><p id="daySummary"></p></div><button id="addActivityBtn" class="button button-soft" type="button">＋ 添加地点</button></div>
+                <div id="activityList" class="activity-list" tabindex="0" role="region" aria-label="当天行程时间表"></div>
+              </div>
+              <div id="layoutGrip" role="separator" tabindex="0" aria-label="调整行程与地图宽度" aria-controls="activityList itineraryMap" aria-orientation="vertical" aria-valuemin="40" aria-valuemax="63" aria-valuenow="54" title="拖动或用左右方向键调宽，双击或按 Home 复位"><span aria-hidden="true"></span></div>
+              <div id="itineraryMapColumn" class="itinerary-map-column" tabindex="0" role="region" aria-label="地图与路线">
+                <section id="travelDesk" class="travel-desk" aria-label="所选路段与出行操作" aria-live="polite"></section>
+                <div id="itineraryMap" class="journey-map panel" aria-live="polite"></div>
+              </div>
+            </div>
+            <div class="day-footer">
+              <a class="pack-return" href="#checklist">出行清单</a>
+              <button id="showItineraryPhotos" type="button" aria-haspopup="dialog" aria-controls="itineraryPhotosDialog" hidden>当天照片</button>
+              <div class="day-footer-actions"><button id="addDayBtn" type="button">＋ 增加一天</button><button id="removeDayBtn" class="remove-day" type="button">删除当天</button></div>
+            </div>
+          </div>
+          <dialog id="manageTripDialog" class="dialog" aria-labelledby="itineraryTitle">
+            <div class="dialog-head"><h2 id="itineraryTitle"></h2><button type="button" class="close-button" data-close="manageTripDialog" aria-label="关闭">×</button></div>
+            <p id="itineraryMeta" class="dialog-copy"></p>
+            <div class="dialog-actions">
+              <button id="editTripBtn" type="button" class="button button-primary">编辑信息</button>
+              <button id="duplicateTripBtn" type="button" class="button button-outline">复制行程</button>
+              <button id="deleteTripBtn" type="button" class="button button-outline">删除行程</button>
+            </div>
+          </dialog>
+          <dialog id="itineraryPhotosDialog" class="dialog" aria-labelledby="itineraryPhotosTitle">
+            <div class="dialog-head"><h2 id="itineraryPhotosTitle">当天照片</h2><button type="button" class="close-button" data-close="itineraryPhotosDialog" aria-label="关闭">×</button></div>
+            <div id="itineraryPhotos" class="journey-photos"></div>
+          </dialog>
+        </section>
+
+        <section id="checklist" class="page-section pack-page" aria-labelledby="packHeading" hidden>
+          <div class="pack-hero" id="packHero">
+            <div><a href="#itinerary" class="pack-back">我的行程</a><h2 id="packHeading">出行清单</h2><p id="packDates"></p></div>
+            <div class="pack-actions"><button type="button" id="packShare">分享清单</button><button type="button" id="packDownload">下载清单</button></div>
+          </div>
+          <div id="packViews" class="pack-views" role="group" aria-label="查看清单分类或行程详情"><button type="button" data-pack-view="证件与预订" aria-pressed="true">证件预订</button><button type="button" data-pack-view="行李物品" aria-pressed="false">行李物品</button><button type="button" data-pack-view="出发准备" aria-pressed="false">出发准备</button><button type="button" data-pack-view="summary" aria-pressed="false">行程详情</button></div>
+          <div class="pack-layout">
+            <div class="pack-items"><div id="packGroups"></div>
+              <details id="packAdd"><summary>＋ 添加事项</summary><form id="packForm"><label>分类<select name="group"><option>证件与预订</option><option>行李物品</option><option>出发准备</option></select></label><label>事项名称<input name="item" required maxlength="80" autocomplete="off" placeholder="例如：携带充电宝"></label><button class="button button-primary" type="submit">添加</button></form></details>
+            </div>
+            <aside class="pack-summary"><div id="packPhoto" class="pack-photo" aria-hidden="true"></div><div class="pack-summary-body"><label id="packSwitchLabel">切换行程<select id="packSwitch"></select></label><h3 id="packTitle"></h3><p id="packMeta"></p><p id="packRoute"></p><div class="pack-meter"><strong id="packCount" aria-live="polite"></strong><progress id="packProgress" aria-label="清单准备进度"></progress></div><a href="#itinerary" class="pack-return">打开行程</a></div></aside>
+          </div>
+        </section>
+
+        <section id="journal" class="page-section" hidden>
+          <nav class="profile-tabs" aria-label="个人主页导航"><a href="#profile" data-profile-tab="profile">主页概览</a><a href="#journal" data-profile-tab="journal">旅行记录</a><a href="#preferences" data-profile-tab="preferences">旅行偏好</a></nav>
+          <div class="section-heading"><div><span class="eyebrow">TRAVEL JOURNAL</span><h2>走过的地方，都有迹可循。</h2><p>在中国地图上留下足迹，按旅程回看照片与故事。记录保存在当前浏览器。</p></div><div class="heading-actions"><button id="addFootprintBtn" class="button button-outline" type="button">＋ 添加足迹</button><button id="addMemoryBtn" class="button button-primary" type="button">＋ 写旅行记录</button></div></div>
+          <div class="footprint-layout panel"><div class="footprint-map-column"><div class="footprint-map-heading"><span class="eyebrow">MY TRAVEL MAP</span><h3>我的中国足迹</h3><p>在走过的城市打卡，让旅程留在地图上。</p></div><div id="footprintMap" class="footprint-map" aria-label="中国地图与已打卡的地点"><span>正在加载中国地图…</span></div><p class="footprint-map-note">高德中国底图 · 同一城市的足迹合并显示，点击地图标记可定位右侧清单。</p></div><div class="footprint-side"><div class="footprint-side-head"><span class="eyebrow">PLACES VISITED</span><strong><span id="footprintCount">0</span><small> 个足迹</small></strong><p id="footprintCityCount">0 座城市</p></div><div id="footprintList" class="footprint-list"></div></div></div>
+          <section class="journal-history" aria-labelledby="historyHeading"><div class="journal-block-heading"><div><span class="eyebrow">PAST JOURNEYS</span><h3 id="historyHeading">历史行程</h3><p>日期已过的行程会保留在这里；只有你打卡的地点会出现在地图上。</p></div></div><div id="historyTripGrid" class="history-trip-grid"></div></section>
+          <section class="journal-memories" aria-labelledby="memoryHeading"><div class="journal-block-heading"><div><span class="eyebrow">TRAVEL STORIES</span><h3 id="memoryHeading">全部旅行记录</h3></div><button id="showAllMemories" class="button button-outline hidden" type="button">查看全部记录</button></div><div id="memoryGrid" class="memory-grid"></div></section>
+        </section>
+
+        <section id="preferences" class="page-section" hidden>
+          <nav class="profile-tabs" aria-label="个人主页导航"><a href="#profile" data-profile-tab="profile">主页概览</a><a href="#journal" data-profile-tab="journal">旅行记录</a><a href="#preferences" data-profile-tab="preferences">旅行偏好</a></nav>
+          <div class="fixed-heading"><h2>旅行偏好</h2><div class="pref-actions"><button id="prefPrivacy" type="button" class="icon-text-button">隐私与数据</button><button id="clearPrefsBtn" type="button" class="icon-text-button">清空偏好</button></div></div>
+          <div id="prefCategories" class="workspace-switch" role="group" aria-label="偏好分类"><button type="button" data-category="likes" aria-pressed="true">我喜欢</button><button type="button" data-category="avoids" aria-pressed="false">尽量避开</button><button type="button" data-category="musts" aria-pressed="false">必须满足</button></div>
+          <div class="preferences-grid"><div class="preference-card panel"><div class="pref-icon like">♡</div><h3>我喜欢</h3><p>例如博物馆、城市漫步、地道美食</p><div id="likesList" class="preference-list"></div><form class="pref-form" data-pref="likes"><input maxlength="40" placeholder="添加一项喜好" aria-label="添加喜好"><button type="submit">添加</button></form></div><div class="preference-card panel"><div class="pref-icon avoid">!</div><h3>尽量避开</h3><p>例如早起、密集打卡、长距离步行</p><div id="avoidsList" class="preference-list"></div><form class="pref-form" data-pref="avoids"><input maxlength="40" placeholder="添加一项避雷" aria-label="添加避雷"><button type="submit">添加</button></form></div><div class="preference-card panel"><div class="pref-icon must">✓</div><h3>必须满足</h3><p>例如无障碍、亲子友好、素食选择</p><div id="mustsList" class="preference-list"></div><form class="pref-form" data-pref="musts"><input maxlength="40" placeholder="添加一项条件" aria-label="添加条件"><button type="submit">添加</button></form></div></div>
+          <dialog id="prefPrivacyDialog" class="dialog" aria-labelledby="prefPrivacyTitle"><div class="dialog-head"><h2 id="prefPrivacyTitle">隐私与数据</h2><button class="close-button" type="button" data-close="prefPrivacyDialog" aria-label="关闭">×</button></div><p>行程、偏好与旅行记录保存在本机浏览器中。点击“生成调整建议”时，当前行程、偏好和描述会发送给 AgentArts。请勿输入不想提交的敏感信息。</p></dialog>
+        </section>
+      </main>
+      <footer class="footer"><span>✦ TripGuard</span><span>让变化成为旅程的一部分。</span><small>© 2026 TripGuard</small></footer>
+    </div>
+  </div>
+
+  <nav class="mobile-nav" aria-label="移动端导航"><a href="#overview">⌂<span>总览</span></a><a href="#planner">✧<span>应变</span></a><a href="#itinerary">☷<span>行程</span></a><a href="#checklist">☑<span>清单</span></a><a href="#profile">◉<span>我的</span></a></nav>
+  <dialog id="tripDialog" class="dialog trip-dialog"><form id="tripForm"><div class="dialog-head"><div><span class="eyebrow">YOUR JOURNEY</span><h2 id="tripDialogTitle">新建行程</h2></div><button type="button" class="close-button" data-close="tripDialog" aria-label="关闭">×</button></div><div class="form-grid"><label>行程名称<input name="title" maxlength="60" required placeholder="例如：杭州 · 周末漫游"></label><label>目的地<input name="city" maxlength="50" required placeholder="输入杭州，看看推荐景点" autocomplete="off"></label><label>出发日期<input name="date" type="date" required></label><label>旅行时长（天）<input name="duration" type="number" min="1" max="30" required value="3"></label><label>同行人数<input name="party" type="number" min="1" max="30" required value="1"></label><label class="wide-field">期待景点 <small>可填写多个，用顿号或逗号分隔</small><input name="sights" maxlength="240" placeholder="例如：西湖、灵隐寺、运河"></label></div><div class="trip-suggestions"><div class="trip-suggestions-head"><div><strong>目的地灵感</strong><small>输入城市后自动显示，可点选加入期待景点</small></div><button id="tripAiSuggest" type="button" class="button button-soft">获取 AI 建议</button></div><div id="tripLocalSuggestions" class="suggestion-list" aria-live="polite"></div><div id="tripAiResult" class="trip-ai-result hidden" aria-live="polite"></div></div><div class="dialog-actions"><button type="button" class="button button-outline" data-close="tripDialog">取消</button><button type="submit" class="button button-primary">保存行程</button></div></form></dialog>
+  <dialog id="shareDialog" class="dialog share-dialog" aria-labelledby="shareDialogTitle"><div class="dialog-head"><div><span class="eyebrow">TAKE YOUR JOURNEY WITH YOU</span><h2 id="shareDialogTitle">分享行程</h2></div><button type="button" class="close-button" data-close="shareDialog" aria-label="关闭">×</button></div><p class="share-dialog-intro">图片仅展示行程标题、日期、时间与地点，适合发给朋友；可编辑的行程文件会包含关联记录与足迹。</p><div class="share-preview"><div class="share-preview-top"><strong>行程图片预览</strong><span id="sharePageCount">正在生成…</span></div><div class="share-preview-frame"><img id="sharePreviewImage" alt="当前行程图片预览" class="hidden"><span id="sharePreviewStatus">正在生成行程图片…</span></div><div id="sharePageControls" class="share-page-controls hidden"><button id="sharePrevPage" type="button" aria-label="上一张行程图片">上一张</button><span id="sharePageLabel"></span><button id="shareNextPage" type="button" aria-label="下一张行程图片">下一张</button></div></div><div class="share-action-grid"><button id="downloadImageBtn" class="button button-primary" type="button" disabled>下载图片</button><button id="copyImageBtn" class="button button-outline" type="button" disabled>复制图片</button><button id="nativeShareBtn" class="button button-outline" type="button" disabled>分享给朋友</button><button id="exportFileBtn" class="button button-outline" type="button">下载行程文件 · JSON</button></div><p class="share-dialog-note" id="shareDialogNote">在支持系统分享的设备上，可直接发送图片；其他设备可以复制或下载后发送。</p></dialog>
+  <dialog id="planTripDialog" class="dialog" aria-labelledby="planTripTitle">
+    <form id="planTripForm">
+      <div class="dialog-head"><h2 id="planTripTitle">加入我的行程</h2><button type="button" class="close-button" data-close="planTripDialog" aria-label="关闭">×</button></div>
+      <p id="planTripSummary" class="dialog-copy"></p>
+      <div class="form-grid">
+        <label class="wide-field">目的地<input name="city" maxlength="50" required></label>
+        <label>出发日期<input name="date" type="date" required></label>
+        <label>同行人数<input name="party" type="number" min="1" max="30" required></label>
+      </div>
+      <div class="dialog-actions"><button type="button" class="button button-outline" data-close="planTripDialog">取消</button><button type="submit" class="button button-primary">保存并查看</button></div>
+    </form>
+  </dialog>
+  <dialog id="activityDialog" class="dialog"><form id="activityForm"><div class="dialog-head"><div><span class="eyebrow">A MOMENT ON THE ROAD</span><h2 id="activityDialogTitle">添加地点</h2></div><button type="button" class="close-button" data-close="activityDialog" aria-label="关闭">×</button></div><div class="form-grid"><label>开始时间<input name="time" type="time" required></label><label>结束时间<input name="endTime" type="time"></label><label>活动名称<input name="name" maxlength="80" required placeholder="例如：西湖漫步"></label><label>地点<input name="place" maxlength="100" placeholder="例如：西湖景区"></label><label class="wide-field">类型<select name="kind"><option value="sight">景点</option><option value="food">餐饮</option><option value="transport">交通</option><option value="stay">住宿</option><option value="other">其他</option></select></label><label class="wide-field">备注<textarea name="note" rows="3" maxlength="500" placeholder="预约信息、交通提醒或想记住的小事"></textarea></label></div><div class="dialog-actions"><button type="button" class="button button-outline" data-close="activityDialog">取消</button><button type="submit" class="button button-primary">保存地点</button></div></form></dialog>
+  <dialog id="memoryDialog" class="dialog"><form id="memoryForm"><div class="dialog-head"><div><span class="eyebrow">COLLECT THE MOMENT</span><h2>写旅行记录</h2></div><button type="button" class="close-button" data-close="memoryDialog" aria-label="关闭">×</button></div><div class="form-grid"><label>所属行程<select name="tripId" required></select></label><label>日期<input name="date" type="date" required></label><label class="wide-field">标题<input name="title" maxlength="60" required placeholder="今天最难忘的瞬间"></label><label class="wide-field">旅行记忆<textarea name="content" rows="6" maxlength="3000" required placeholder="记录遇见的风景、味道或一个意外的转折…"></textarea></label><label class="wide-field">添加照片 <small>可选，照片压缩后仅存于本机浏览器</small><input name="photo" type="file" accept="image/*" capture="environment"></label></div><div class="dialog-actions"><button type="button" class="button button-outline" data-close="memoryDialog">取消</button><button type="submit" class="button button-primary">收藏这段记忆</button></div></form></dialog>
+  <dialog id="footprintDialog" class="dialog"><form id="footprintForm"><div class="dialog-head"><div><span class="eyebrow">MARK THE JOURNEY</span><h2>添加去过的地方</h2></div><button type="button" class="close-button" data-close="footprintDialog" aria-label="关闭">×</button></div><p class="dialog-copy">填写到访城市和具体地点。保存后会通过高德定位，并在中国地图上标记。</p><div class="form-grid"><label>城市<input name="city" maxlength="50" required placeholder="例如：杭州"></label><label>到访日期<input name="date" type="date" required></label><label class="wide-field">具体地点 <small>可选，填写入口或详细地址更准确</small><input name="place" maxlength="100" placeholder="例如：西湖景区断桥入口"></label><label class="wide-field">关联行程 <small>可选</small><select name="tripId"></select></label></div><div class="dialog-actions"><button type="button" class="button button-outline" data-close="footprintDialog">取消</button><button type="submit" class="button button-primary">在地图上打卡</button></div></form></dialog>
+  <dialog id="importDialog" class="dialog"><form id="importForm"><div class="dialog-head"><div><span class="eyebrow">BRING YOUR PLAN</span><h2>导入行程</h2></div><button type="button" class="close-button" data-close="importDialog" aria-label="关闭">×</button></div><p class="dialog-copy">可导入 TripGuard 导出的 JSON 文件，或粘贴简易行程。粘贴时每行一个地点，格式为“09:00 | 活动 | 地点”。</p><label class="wide-field">选择文件<input name="file" type="file" accept=".json,application/json"></label><label class="wide-field">粘贴行程<textarea name="pasted" rows="7" placeholder="09:00 | 抵达杭州 | 杭州东站&#10;10:30 | 西湖漫步 | 西湖景区"></textarea></label><div class="dialog-actions"><button type="button" class="button button-outline" data-close="importDialog">取消</button><button type="submit" class="button button-primary">导入</button></div></form></dialog>
+  <dialog id="commandDialog" class="dialog command-dialog" aria-labelledby="commandTitle"><div class="command-search"><span aria-hidden="true">⌕</span><label class="sr-only" for="commandInput" id="commandTitle">快速跳转</label><input id="commandInput" type="search" autocomplete="off" placeholder="搜索页面或操作…" aria-label="搜索页面或操作"><button type="button" data-close="commandDialog" aria-label="关闭快速跳转">Esc</button></div><div id="commandList" class="command-list"><button type="button" data-command-href="#overview"><span>⌂</span><strong>总览</strong><small>工作空间</small></button><button type="button" data-command-href="#planner"><span>✧</span><strong>智能应变</strong><small>工作空间</small></button><button type="button" data-command-href="#itinerary"><span>☷</span><strong>我的行程</strong><small>工作空间</small></button><button type="button" data-command-href="#checklist"><span>☑</span><strong>出行清单</strong><small>工作空间</small></button><button type="button" data-command-href="#profile"><span>◉</span><strong>个人主页</strong><small>工作空间</small></button><button type="button" data-command-href="#journal"><span>⌖</span><strong>旅行记录</strong><small>个人主页</small></button><button type="button" data-command-href="#preferences"><span>♡</span><strong>旅行偏好</strong><small>个人主页</small></button><button type="button" data-command-action="new-trip"><span>＋</span><strong>新建行程</strong><small>操作</small></button><button type="button" data-command-action="import-trip"><span>⇧</span><strong>导入行程</strong><small>操作</small></button></div><p id="commandEmpty" class="command-empty" hidden>没有匹配的页面或操作</p><p class="command-hint">↑ ↓ 选择 · Enter 打开 · Esc 关闭</p></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/adapter.js"></script><script src="/app.js"></script>
+</body>
+</html>

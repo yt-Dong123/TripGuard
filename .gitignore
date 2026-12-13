@@ -1,0 +1,6 @@
+dist/server/
+.sites-checkout/
+node_modules/
+.env
+.env.*
+tripguard.env
